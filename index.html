@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AR Creations - Necklace Collection</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-pink-50">
+
+<!-- Header with Logo -->
+<header class="bg-rose-500 text-white p-5 text-center">
+  <div class="flex flex-col items-center">
+    <div class="bg-white text-rose-500 font-bold text-xl px-4 py-2 rounded-full mb-2">AR</div>
+    <h1 class="text-3xl font-bold">AR Creations</h1>
+    <p>One Gram Gold Necklace Collection</p>
+    <p class="mt-2">📞 8897762172</p>
+  </div>
+</header>
+
+<!-- Category Filter -->
+<div class="p-4 text-center">
+  <button onclick="filterCategory('All')" class="mx-2 bg-rose-500 text-white px-3 py-1 rounded">All</button>
+  <button onclick="filterCategory('Bridal')" class="mx-2 bg-gray-200 px-3 py-1 rounded">Bridal</button>
+  <button onclick="filterCategory('Daily')" class="mx-2 bg-gray-200 px-3 py-1 rounded">Daily Wear</button>
+</div>
+
+<!-- Product Section -->
+<div class="p-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6" id="productContainer"></div>
+
+<!-- Add Product (Admin) -->
+<div class="p-6 bg-white m-6 rounded-xl shadow">
+  <h2 class="text-xl font-bold mb-3">Add Necklace (Admin)</h2>
+  <input id="name" placeholder="Necklace Name" class="border p-2 w-full mb-2">
+  <input id="price" placeholder="Price" class="border p-2 w-full mb-2">
+  <input id="image" placeholder="Image URL" class="border p-2 w-full mb-2">
+  <select id="category" class="border p-2 w-full mb-2">
+    <option value="Bridal">Bridal</option>
+    <option value="Daily">Daily Wear</option>
+  </select>
+  <button onclick="addProduct()" class="bg-rose-500 text-white px-4 py-2 rounded">Add Product</button>
+</div>
+
+<!-- Footer -->
+<footer class="bg-rose-500 text-white text-center p-4">
+  © 2026 AR Creations
+</footer>
+
+<script>
+let products = [
+  {
+    name: "Elegant Necklace",
+    price: "999",
+    image: "https://via.placeholder.com/300",
+    category: "Daily"
+  },
+  {
+    name: "Bridal Necklace",
+    price: "1499",
+    image: "https://via.placeholder.com/300",
+    category: "Bridal"
+  }
+];
+
+let currentCategory = 'All';
+
+function renderProducts() {
+  const container = document.getElementById('productContainer');
+  container.innerHTML = '';
+
+  const filtered = currentCategory === 'All' ? products : products.filter(p => p.category === currentCategory);
+
+  filtered.forEach((p) => {
+    container.innerHTML += `
+      <div class="bg-white rounded-xl shadow p-3 text-center">
+        <img src="${p.image}" class="w-full h-60 object-cover rounded">
+        <h3 class="mt-2 font-bold">${p.name}</h3>
+        <p class="text-lg">₹${p.price}</p>
+        <p class="text-sm text-gray-500">${p.category}</p>
+        <a href="https://wa.me/918897762172?text=I want to order ${p.name}" target="_blank">
+          <button class="mt-2 bg-green-500 text-white px-4 py-2 rounded">Order on WhatsApp</button>
+        </a>
+      </div>
+    `;
+  });
+}
+
+function addProduct() {
+  const name = document.getElementById('name').value;
+  const price = document.getElementById('price').value;
+  const image = document.getElementById('image').value;
+  const category = document.getElementById('category').value;
+
+  if(name && price && image) {
+    products.push({name, price, image, category});
+    renderProducts();
+  }
+}
+
+function filterCategory(cat) {
+  currentCategory = cat;
+  renderProducts();
+}
+
+renderProducts();
+</script>
+
+</body>
+</html>
